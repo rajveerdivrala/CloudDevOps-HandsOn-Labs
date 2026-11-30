@@ -1,0 +1,57 @@
+gcloud beta container \
+    --project \
+"project-3d4a341c-9414-42a7-984" clusters create "cluster-1" \
+    --region \
+"us-east4" \
+    --no-enable-basic-auth \
+    --cluster-version \
+"1.37.1-gke.1552000" \
+    --release-channel \
+"regular" \
+    --machine-type \
+"e2-standard-2" \
+    --image-type \
+"COS_CONTAINERD" \
+    --disk-type \
+"pd-standard" \
+    --disk-size \
+"30" \
+    --metadata \
+disable-legacy-endpoints=true \
+    --service-account \
+"default" \
+    --scopes \
+"https://www.googleapis.com/auth/devstorage.read_only","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/monitoring","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/trace.append" \
+    --max-pods-per-node \
+"110" \
+    --num-nodes \
+"1" \
+    --logging=SYSTEM,WORKLOAD \
+    --monitoring=SYSTEM,STORAGE,HPA,POD,DAEMONSET,DEPLOYMENT,STATEFULSET,CADVISOR,KUBELET,DCGM,JOBSET \
+    --enable-ip-alias \
+    --network \
+"projects/project-3d4a341c-9414-42a7-984/global/networks/default" \
+    --subnetwork \
+"projects/project-3d4a341c-9414-42a7-984/regions/us-east4/subnetworks/default" \
+    --no-enable-intra-node-visibility \
+    --default-max-pods-per-node \
+"110" \
+    --enable-ip-access \
+    --security-posture=standard \
+    --workload-vulnerability-scanning=disabled \
+    --no-enable-google-cloud-access \
+    --addons \
+HorizontalPodAutoscaling,HttpLoadBalancing,NodeLocalDNS,GcePersistentDiskCsiDriver,GcpFilestoreCsiDriver \
+    --enable-autoupgrade \
+    --enable-autorepair \
+    --max-surge-upgrade \
+1 \
+    --max-unavailable-upgrade \
+0 \
+    --binauthz-evaluation-mode=DISABLED \
+    --enable-managed-prometheus \
+    --enable-shielded-nodes \
+    --shielded-integrity-monitoring \
+    --no-shielded-secure-boot \
+    --node-locations \
+"us-east4-a","us-east4-c","us-east4-b"
