@@ -1,7 +1,5 @@
 # Cloud DevOps Learning Notes: Kubernetes Manifests, Deployment, Service, ServiceAccount & End-to-End App Flow
 
-> **Learner Context:** Transitioning into Cloud DevOps (L2/L3 target) from a non-IT background (German language support, database queries, and content/threat security UI tools), focusing on building strong fundamentals step-by-step with practical examples and clear recaps.
-
 ---
 
 ## 1. What is `release/manifest.yaml` and Why Does It Exist?
